@@ -26,7 +26,15 @@ class _HomeScreenState extends State<HomeScreen> {
     
     _isLoading = true;
     try {
+      print('Loading posts from database...');
       final posts = await _database.getAllPosts();
+      print('Loaded ${posts.length} posts');
+      for (int i = 0; i < posts.length && i < 3; i++) {
+        print('Post $i: ${posts[i].keys}');
+        if (posts[i]['time'] != null) {
+          print('Post $i time: ${posts[i]['time']}, type: ${posts[i]['time'].runtimeType}');
+        }
+      }
       if (mounted) {
         setState(() {
           _posts = posts;
@@ -34,6 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     } catch (e) {
       print('Error loading posts: $e');
+      print('Stack trace: ${StackTrace.current}');
     } finally {
       _isLoading = false;
     }

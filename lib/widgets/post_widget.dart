@@ -1,4 +1,3 @@
-import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/data/firebase_service/firestor.dart';
 import 'package:flutter_application_1/data/local_service/local_auth.dart';
@@ -35,7 +34,42 @@ class _PostWidgetState extends State<PostWidget> {
     });
   }
 
+  String _formatPostTime(dynamic timeData) {
+    try {
+      DateTime dateTime;
+      
+      if (timeData is String) {
+        // Try to parse ISO string
+        dateTime = DateTime.parse(timeData);
+      } else if (timeData != null && timeData.toString().isNotEmpty) {
+        // Handle other formats or try to parse as string
+        dateTime = DateTime.parse(timeData.toString());
+      } else {
+        // Fallback to current time if no valid time data
+        dateTime = DateTime.now();
+      }
+      
+      // Use simple date formatting instead of formatDate package
+      return '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}';
+    } catch (e) {
+      // If parsing fails, return a default message
+      print('Error formatting time: $e, timeData: $timeData, type: ${timeData.runtimeType}');
+      return 'Unknown date';
+    }
+  }
+
   Widget build(BuildContext context) {
+    // Debug print the snapshot data
+    try {
+      print('PostWidget snapshot type: ${widget.snapshot.runtimeType}');
+      print('PostWidget snapshot keys: ${widget.snapshot.keys}');
+      if (widget.snapshot['time'] != null) {
+        print('Time data: ${widget.snapshot['time']}, type: ${widget.snapshot['time'].runtimeType}');
+      }
+    } catch (e) {
+      print('Error debugging snapshot: $e');
+    }
+    
     return Column(
       children: [
         Container(
@@ -201,13 +235,7 @@ class _PostWidgetState extends State<PostWidget> {
               Padding(
                 padding: EdgeInsets.only(left: 15.w, top: 20.h, bottom: 8.h),
                 child: Text(
-                  formatDate(DateTime.parse(widget.snapshot['time']), [
-                    yyyy,
-                    '-',
-                    mm,
-                    '-',
-                    dd,
-                  ]),
+                  _formatPostTime(widget.snapshot['time']),
                   style: TextStyle(fontSize: 11.sp, color: Colors.grey),
                 ),
               ),

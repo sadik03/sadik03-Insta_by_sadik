@@ -25,7 +25,15 @@ class _ReelScreenState extends State<ReelScreen> {
     
     _isLoading = true;
     try {
+      print('Loading reels from database...');
       final reels = await _database.getAllReels();
+      print('Loaded ${reels.length} reels');
+      for (int i = 0; i < reels.length && i < 3; i++) {
+        print('Reel $i: ${reels[i].keys}');
+        if (reels[i]['time'] != null) {
+          print('Reel $i time: ${reels[i]['time']}, type: ${reels[i]['time'].runtimeType}');
+        }
+      }
       if (mounted) {
         setState(() {
           _reels = reels;
@@ -33,6 +41,7 @@ class _ReelScreenState extends State<ReelScreen> {
       }
     } catch (e) {
       print('Error loading reels: $e');
+      print('Stack trace: ${StackTrace.current}');
     } finally {
       _isLoading = false;
     }

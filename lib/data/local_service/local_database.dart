@@ -264,9 +264,14 @@ class LocalDatabase {
       
       // Sort by time (newest first)
       posts.sort((a, b) {
-        final timeA = DateTime.parse(a['time']);
-        final timeB = DateTime.parse(b['time']);
-        return timeB.compareTo(timeA);
+        try {
+          final timeA = DateTime.parse(a['time'] ?? DateTime.now().toIso8601String());
+          final timeB = DateTime.parse(b['time'] ?? DateTime.now().toIso8601String());
+          return timeB.compareTo(timeA);
+        } catch (e) {
+          // If parsing fails, maintain original order
+          return 0;
+        }
       });
       
       return posts;
@@ -290,9 +295,14 @@ class LocalDatabase {
       
       // Sort by time (newest first)
       reels.sort((a, b) {
-        final timeA = DateTime.parse(a['time']);
-        final timeB = DateTime.parse(b['time']);
-        return timeB.compareTo(timeA);
+        try {
+          final timeA = DateTime.parse(a['time'] ?? DateTime.now().toIso8601String());
+          final timeB = DateTime.parse(b['time'] ?? DateTime.now().toIso8601String());
+          return timeB.compareTo(timeA);
+        } catch (e) {
+          // If parsing fails, maintain original order
+          return 0;
+        }
       });
       
       return reels;
@@ -316,9 +326,14 @@ class LocalDatabase {
       
       // Sort by time (newest first)
       posts.sort((a, b) {
-        final timeA = DateTime.parse(a['time']);
-        final timeB = DateTime.parse(b['time']);
-        return timeB.compareTo(timeA);
+        try {
+          final timeA = DateTime.parse(a['time'] ?? DateTime.now().toIso8601String());
+          final timeB = DateTime.parse(b['time'] ?? DateTime.now().toIso8601String());
+          return timeB.compareTo(timeA);
+        } catch (e) {
+          // If parsing fails, maintain original order
+          return 0;
+        }
       });
       
       return posts;

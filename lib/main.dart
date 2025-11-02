@@ -4,10 +4,25 @@ import 'package:flutter_application_1/data/local_service/local_database.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  // Initialize local database (Hive)
-  await LocalDatabase.init();
-  runApp(const MyApp());
+  try {
+    print('Starting app initialization...');
+    WidgetsFlutterBinding.ensureInitialized();
+    print('Flutter binding initialized');
+    
+    // Initialize local database (Hive)
+    print('Initializing database...');
+    await LocalDatabase.init();
+    print('Database initialized');
+    
+    // Temporarily disable database clearing to see debug output
+    // await DatabaseCleaner.clearAllData();
+    
+    print('Running app...');
+    runApp(const MyApp());
+  } catch (e) {
+    print('Error in main: $e');
+    print('Stack trace: ${StackTrace.current}');
+  }
 }
 
 class MyApp extends StatelessWidget {
